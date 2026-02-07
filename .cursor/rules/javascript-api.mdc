@@ -1,0 +1,50 @@
+---
+description: Strong typing (JSDoc), API and error-handling conventions
+globs: "**/*.js"
+alwaysApply: false
+---
+
+# JavaScript & API Conventions
+
+## Strong Typing (JSDoc)
+
+- Use JSDoc for all exported functions and non-trivial module APIs: `@param`, `@returns`, and `@typedef` for complex objects.
+- Define request/response shapes with `@typedef` so IDEs and tools get type hints; keeps code production-ready without full TypeScript.
+
+```javascript
+/**
+ * @typedef {Object} HealthResponse
+ * @property {'ok'} status
+ * @property {string} [message]
+ */
+
+/**
+ * @returns {HealthResponse}
+ */
+function getHealth() {
+  return { status: 'ok', message: 'Server is running' };
+}
+```
+
+- Use `@throws` when a function can throw; validate inputs at boundaries (routes or service entry) and throw clear, typed errors.
+
+## API & Error Handling
+
+- REST: Use standard status codes (200, 201, 400, 404, 500). Return JSON with a consistent shape.
+- Errors: Use the central error middleware. In route handlers, call `next(err)` with an error that has a `statusCode` or use a small error class so the middleware can set HTTP status.
+- Avoid sending HTML or free-text in API responses; use `res.json()` for APIs.
+
+```javascript
+// In route: pass errors to middleware
+try {
+  const result = await someService.doThing(req.body);
+  res.json(result);
+} catch (e) {
+  next(e);
+}
+```
+
+## General
+
+- Prefer `const`/`let`; avoid `var`. Use `async`/`await` over raw Promises where it improves readability.
+- Require dependencies at the top; no inline `require()` inside callbacks unless needed for dynamic loading.

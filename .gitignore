@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.local
+*.log
+.DS_Store
+# SQLite DB (optional: remove if you want to commit a seed DB)
+dev.db
+prisma/dev.db

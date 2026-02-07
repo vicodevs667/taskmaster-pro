@@ -1,0 +1,29 @@
+---
+description: Clean architecture, structure, and documentation standards
+alwaysApply: true
+---
+
+# Project Standards
+
+## Clean Architecture (Lightweight)
+
+- **Layers**: Routes (HTTP) → Services (use cases) → Repositories (data access when needed). Do not skip layers; inner layers must not depend on outer (e.g. services must not import from `routes/`).
+- **Dependencies**: Prefer dependency injection or simple `require()` of modules; avoid circular dependencies. Keep `app.js` as composition root (wire routes, middleware, and services).
+- **Folder structure** (grow into this; don’t create empty folders):
+  - `routes/` – HTTP handlers only; parse request, call service, send response.
+  - `services/` – business logic and use cases; no `req`/`res`.
+  - `repositories/` or `adapters/` – only when you add DB or external APIs.
+  - `config/` – env and app config.
+- **No over-engineering**: Add new layers or abstractions only when a concrete need appears (e.g. add `repositories/` when you add a database).
+
+## Documentation
+
+- **README.md**: Keep setup, run, and main entry points accurate. Document public API routes and any env vars.
+- **Module-level**: One-line JSDoc for non-obvious modules; document public functions and their contracts.
+- **API**: Document request/response shape and status codes for non-trivial endpoints (in README or OpenAPI when useful).
+
+## Scalability & Maintainability
+
+- One main concern per file. Prefer small, testable modules over large monoliths.
+- Use environment variables for port, DB URLs, and secrets; never commit secrets.
+- Use consistent error handling: central error middleware, predictable error response shape (e.g. `{ error: string, code?: string }`).
