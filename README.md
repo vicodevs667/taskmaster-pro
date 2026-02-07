@@ -54,11 +54,24 @@ Server runs at `http://localhost:3000`.
 **Useful DB commands:**  
 - `npm run db:studio` – open Prisma Studio to inspect/edit data.
 
+## Testing
+
+Unit tests use **Jest** and cover the Task service (create, update status, filter by status, invalid input). The repository is mocked so tests run without a database.
+
+```bash
+npm test              # Run tests once
+npm run test:watch    # Run tests in watch mode
+npm run test:coverage # Run tests with coverage report
+```
+
+Tests live under `tests/` (e.g. `tests/services/taskService.test.js`). Add new `*.test.js` files there or under `__tests__/` next to the module.
+
 ## Routes
 
 | Method | Path             | Description                    |
 |--------|------------------|--------------------------------|
 | GET    | `/`              | Home page                      |
+| GET    | `/docs`          | Interactive API docs (Swagger UI) |
 | GET    | `/api`           | API root (JSON)                |
 | GET    | `/api/health`    | Health check                   |
 | POST   | `/api/tasks`     | Create a task                  |
@@ -91,6 +104,7 @@ Server runs at `http://localhost:3000`.
 
 ## Documentation
 
+- **Interactive API docs**: Open `http://localhost:3000/docs` in the browser to explore and test Task CRUD and filter-by-status with Swagger UI (OpenAPI 3.0).
 - **Project rules**: See `RULE.md` for architecture, typing, and doc standards.
 - **API**: Document request/response and status codes for new endpoints here or in OpenAPI when needed.
 - **Env**: Use `PORT` for server port. Use `DATABASE_URL` for SQLite (e.g. `file:./dev.db`). Add other vars here as they are introduced.

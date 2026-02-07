@@ -1,5 +1,7 @@
 const express = require('express');
 const path = require('path');
+const swaggerUi = require('swagger-ui-express');
+const openApiSpec = require('./config/openapi');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -37,6 +39,10 @@ app.use('/api/tasks', tasksRouter);
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Server is running' });
 });
+
+// API docs (Swagger UI) – serve assets and respond to GET /docs
+app.use('/docs', swaggerUi.serve);
+app.get('/docs', swaggerUi.setup(openApiSpec));
 
 // 404 handler
 app.use((req, res) => {

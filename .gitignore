@@ -6,3 +6,5 @@ node_modules/
 # SQLite DB (optional: remove if you want to commit a seed DB)
 dev.db
 prisma/dev.db
+# Jest
+coverage/
