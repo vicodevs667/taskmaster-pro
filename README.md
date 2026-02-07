@@ -2,6 +2,62 @@
 
 Node.js + Express application following clean architecture, strong typing (JSDoc), and clear documentation. Production-minded and scalable without over-engineering.
 
+---
+
+## Install & Run
+
+1. **Clone and enter the project**
+   ```bash
+   cd taskmaster-pro
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment**  
+   Copy the example env file and set your database URL (SQLite by default):
+   ```bash
+   cp .env.example .env
+   ```
+   Edit `.env` if needed. Default: `DATABASE_URL="file:./dev.db"`.
+
+4. **Set up the database**  
+   Generate the Prisma client and run migrations:
+   ```bash
+   npm run db:generate
+   npm run db:migrate
+   ```
+
+5. **Start the app**
+   ```bash
+   npm start
+   ```
+   The server runs at **http://localhost:3000**.
+
+- **Optional:** `npm run db:studio` — open Prisma Studio to inspect or edit data.
+
+---
+
+## Prompts used to build this project
+
+Below are the main prompts (or instructions) used when building Taskmaster Pro. You can replace or extend this list with your actual prompts.
+
+| # | Prompt / instruction |
+|---|------------------------|
+| 1 | Set up a Node.js + Express app with clean architecture (routes → services → repositories), JSDoc typing, and no over-engineering. |
+| 2 | Add a Task model with Prisma (SQLite), migrations, and a task repository for CRUD. |
+| 3 | Implement task API: create, list (with optional status filter), get one, update (PATCH), delete; consistent JSON and error shape. |
+| 4 | Add central error middleware and predictable error responses (`error`, `code`). |
+| 5 | Add unit tests with Jest for the task service (create, update status, filter by status, validation); mock the repository. |
+| 6 | Add interactive API docs (Swagger/OpenAPI) at `/docs` and document the Task endpoints. |
+| 7 | Keep README with setup, run, routes, and env vars; document project rules in RULE.md and `.cursor/rules/`. |
+
+*To keep a log of your own prompts, add or edit the rows in the table above or maintain a separate `PROMPTS.md` in the repo.*
+
+---
+
 ## Structure
 
 ```
@@ -22,37 +78,15 @@ taskmaster-pro/
 
 See **RULE.md** and `.cursor/rules/` for architecture and API standards.
 
-## Setup
+## Setup (reference)
 
-```bash
-npm install
-```
+For full steps see **Install & Run** above. Quick reference:
 
-**Database (SQLite + Prisma):**  
-Create a `.env` file in the project root (see `.env.example`) with:
-
-```env
-DATABASE_URL="file:./dev.db"
-```
-
-Then run the first migration and generate the client:
-
-```bash
-npm run db:generate   # Generate Prisma Client
-npm run db:migrate    # Create and apply migrations (use once for init, then when schema changes)
-# Or to only apply existing migrations (e.g. in CI): npm run db:deploy
-```
-
-**Run the app:**
-
-```bash
-npm start
-```
-
-Server runs at `http://localhost:3000`.
-
-**Useful DB commands:**  
-- `npm run db:studio` – open Prisma Studio to inspect/edit data.
+- `npm install` — install dependencies  
+- Copy `.env.example` to `.env` and set `DATABASE_URL` (e.g. `file:./dev.db`)  
+- `npm run db:generate` and `npm run db:migrate` — init DB  
+- `npm start` — run server (http://localhost:3000)  
+- `npm run db:deploy` — apply migrations only (e.g. in CI)
 
 ## Testing
 
